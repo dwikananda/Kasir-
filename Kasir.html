@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasirku - Sistem POS Digital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="Kasir.css">
+</head>
+<body>
+
+<div class="app-container">
+    
+    <aside class="sidebar-left">
+        <div class="sidebar-top">
+            <div class="brand-section">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-cash-register"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>KASIRKU</h1>
+                    <span>Kasir digital terbaik</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button id="btn-nav-pos" class="nav-btn active">
+                    <i class="fa-solid fa-cart-shopping nav-icon"></i>
+                    <span>Katalog Toko</span>
+                </button>
+                <button id="btn-nav-stok" class="nav-btn">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                    <span>Stok & Barang Masuk</span>
+                </button>
+                <button id="btn-nav-riwayat" class="nav-btn">
+                    <i class="fa-solid fa-clock-rotate-left nav-icon"></i>
+                    <span>Riwayat Transaksi</span>
+                </button>
+            </nav>
+        </div>
+
+        <div class="sidebar-user">
+            <div class="user-avatar">OP</div>
+            <div class="user-info">
+                <p>Operator Kasir</p>
+                <span class="status-online">
+                    <span class="pulse-dot"></span> Online
+                </span>
+            </div>
+        </div>
+    </aside>
+
+    <div class="main-content">
+        <header class="main-header">
+            <div class="header-left">
+                <h2 id="main-page-title">Katalog Toko</h2>
+                <div id="omset-badge-container" class="omset-badge">
+                    <i class="fa-solid fa-wallet"></i> Omset: <b id="text-omset">Rp 0</b>
+                </div>
+            </div>
+            <div class="header-date">
+                <i class="fa-regular fa-calendar-days"></i> 
+                <span id="text-tanggal">-</span>
+                <span class="time-separator">|</span>
+                <i class="fa-regular fa-clock"></i> 
+                <span id="text-jam" class="digital-clock">00:00:00</span>
+            </div>
+        </header>
+
+        <div class="sub-page">
+            
+            <div id="page-pos" class="pos-page">
+                <div class="toolbar">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input id="input-search" type="text" placeholder="Cari nama barang...">
+                    </div>
+                    <div id="category-filter-container" class="category-filters no-scrollbar">
+                        </div>
+                </div>
+
+                <div id="products-grid-container" class="products-grid">
+                    </div>
+            </div>
+
+            <div id="page-stok" class="stok-page style-hidden">
+                <div class="table-header-box">
+                    <h3>Master Data Produk & Stok</h3>
+                    <button id="btn-tambah-gudang" class="btn-primary">Tambah Produk Baru</button>
+                </div>
+
+                <div id="crud-form-panel" class="crud-form style-hidden">
+                    <div class="form-title-bar">
+                        <h4 id="form-action-title">Tambah Produk Baru</h4>
+                        <button id="btn-close-form" class="close-form-btn"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <div class="form-grid">
+                        <input type="hidden" id="form-prod-id">
+                        <div class="form-group">
+                            <label>Nama Barang</label>
+                            <input id="form-prod-nama" type="text">
+                        </div>
+                        <div class="form-group">
+                            <label>Harga Satuan</label>
+                            <input id="form-prod-harga" type="number">
+                        </div>
+                        <div class="form-group">
+                            <label>Jumlah Stok</label>
+                            <input id="form-prod-stok" type="number">
+                        </div>
+                        <div class="form-group">
+                            <label>Kategori</label>
+                            <select id="form-prod-kategori">
+                                </select>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button id="btn-submit-form" class="btn-submit">Simpan Data</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Nama Produk</th>
+                                <th>Kategori</th>
+                                <th class="text-right">Harga</th>
+                                <th class="text-center">Stok</th>
+                                <th class="text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-stok-body">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="page-riwayat" class="riwayat-page style-hidden">
+                <div id="riwayat-empty-state" class="empty-state">
+                    <i class="fa-solid fa-folder-open empty-icon"></i>
+                    <p>Belum ada data penjualan tersimpan.</p>
+                </div>
+                <div id="riwayat-grid-container" class="riwayat-grid">
+                    </div>
+            </div>
+
+        </div>
+    </div>
+
+    <aside id="sidebar-cart" class="sidebar-right">
+        <div class="cart-header">
+            <span><i class="fa-solid fa-basket-shopping"></i> Keranjang Belanja (<span id="text-total-item-cart">0</span>)</span>
+            <button id="btn-clear-cart" class="clear-cart-btn">Kosongkan</button>
+        </div>
+
+        <div id="cart-items-container" class="cart-items-container">
+            <div class="cart-empty">Transaksi Baru Kosong</div>
+        </div>
+
+        <div class="checkout-panel">
+            <div class="billing-row">
+                <span>Subtotal</span> <b id="text-subtotal">Rp 0</b>
+            </div>
+            <div class="billing-row items-center">
+                <span>Diskon (%)</span>
+                <input id="input-diskon" type="number" min="0" max="100" value="0" class="discount-input">
+            </div>
+            <div class="billing-row">
+                <span>PPN (11%)</span> <b id="text-pajak">Rp 0</b>
+            </div>
+            <div class="billing-total-row">
+                <span>Total Tagihan</span>
+                <span id="text-total-akhir" class="grand-total">Rp 0</b>
+            </div>
+            <button id="btn-checkout-submit" class="btn-checkout" disabled>
+                <i class="fa-solid fa-receipt"></i> Konfirmasi Pembayaran
+            </button>
+        </div>
+    </aside>
+
+    <div id="receipt-modal" class="modal-overlay style-hidden">
+        <div class="modal-card">
+            <div class="digital-receipt" id="receipt-print-area">
+                </div>
+            <button id="btn-close-modal" class="btn-close-modal">Tutup Ringkasan Nota</button>
+        </div>
+    </div>
+
+</div>
+
+<script src="Kasir.js"></script>
+</body>
+</html>
